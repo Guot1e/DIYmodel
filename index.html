@@ -386,6 +386,128 @@ body::after{
 .touchui .tipbtn{height:32px;padding:0 14px;font-size:12.5px;bottom:30px}
 .touchui .tippop{bottom:70px;width:216px}
 
+/* ===== 页面布局切换：电脑 / 手机（打开时默认电脑） ===== */
+.seg.lay{background:#EDF3EA;margin-left:2px}
+.seg.lay button{color:#6E8A70}
+.seg.lay button.on{background:#4E9A5B;color:#fff}
+
+/* 电脑布局：窄屏时先看画布，再往下滚到元素库 / 属性 */
+@media (max-width:980px){
+  body:not(.layout-mobile) .stage{order:-1}
+}
+
+/* ---------- 手机布局：横屏三栏（元素库 | 画布 | 属性） ---------- */
+body.layout-mobile{overflow:hidden;--mbsafe:env(safe-area-inset-bottom,0px)}
+body.layout-mobile::after{display:none}
+
+/* 顶栏压到 42px，横排可滑 */
+body.layout-mobile .top{height:42px;flex-wrap:nowrap;padding:0 6px;gap:5px;
+  overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+body.layout-mobile .top::-webkit-scrollbar{display:none}
+body.layout-mobile .top > *{flex:0 0 auto}
+body.layout-mobile .brand{gap:5px;margin-right:0;width:auto;flex:0 0 auto}
+body.layout-mobile .logo{width:22px;height:22px;font-size:11px;border-radius:6px}
+body.layout-mobile .bn{font-size:11px}
+body.layout-mobile .bs{display:none}
+body.layout-mobile .btn{height:30px;padding:0 8px;font-size:10px;gap:4px}
+body.layout-mobile .seg button{height:25px;padding:0 8px;font-size:10px}
+body.layout-mobile .seg.lay{margin-left:0}
+body.layout-mobile .sw{height:30px;padding:0 7px;font-size:9px}
+body.layout-mobile .sw .dot{width:20px;height:11px;border-radius:6px}
+body.layout-mobile .sw .dot::after{width:7px;height:7px}
+body.layout-mobile .sw.on .dot::after{left:11px}
+body.layout-mobile #btnTrash{height:30px;padding:0 7px 0 5px;font-size:10px;margin-left:0}
+
+/* 主区：横向三栏，画布居中 */
+body.layout-mobile .app{height:calc(100vh - 42px);height:calc(100dvh - 42px);
+  flex-direction:row;align-items:stretch;min-height:0;position:relative}
+body.layout-mobile .stage{flex:1 1 auto;width:auto;height:auto;min-height:0;min-width:0}
+body.layout-mobile .ro{left:8px;top:8px;width:132px;padding:5px 7px}
+body.layout-mobile .ro-t{font-size:8px;padding-bottom:2px;margin-bottom:2px}
+body.layout-mobile .ro-b{font-size:7px;line-height:1.55}
+body.layout-mobile .gkcard{width:168px;right:8px;top:8px;padding:7px 8px 8px;gap:5px}
+body.layout-mobile .gk-tx{font-size:9.5px;max-height:56px}
+body.layout-mobile #gkImg{height:78px}
+body.layout-mobile .copyline{font-size:7.5px;left:8px;bottom:4px;right:100px}
+
+/* 左栏：元素库（窄列、单列卡片、可一指上下滑） */
+body.layout-mobile .left{position:static;flex:0 0 min(176px,31vw);width:auto;min-width:0;
+  flex-direction:column;flex-wrap:nowrap;
+  padding:8px 8px 14px;border:0;border-right:1px solid var(--line);border-radius:0;
+  box-shadow:none;background:#fff;overflow-y:auto;overflow-x:hidden;
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  transition:flex-basis .18s ease,padding .18s ease,opacity .18s ease}
+body.layout-mobile .left .lt{font-size:10.5px;gap:4px;width:100%;flex:0 0 auto}
+body.layout-mobile .left .lt span{display:none}
+body.layout-mobile .left .grp{font-size:8px;margin-top:6px;letter-spacing:.2px;width:100%;flex:0 0 auto}
+body.layout-mobile .left .lib{grid-template-columns:1fr;gap:4px;flex:0 0 auto;width:100%}
+body.layout-mobile .left .card{min-height:38px;padding:5px 6px;border-radius:8px}
+body.layout-mobile .left .card svg{width:19px;height:19px}
+body.layout-mobile .left .card .cn{font-size:9.5px}
+body.layout-mobile .left .card .cd{display:none}
+body.layout-mobile .left .tipbox{display:none}
+body.layout-mobile .left .kv{font-size:8px;padding:5px 6px;line-height:1.75}
+
+/* 右栏：属性（窄列、可一指上下滑） */
+body.layout-mobile .right{position:static;flex:0 0 min(214px,35vw);width:auto;min-width:0;height:auto;
+  padding:8px 9px 18px;border:0;border-left:1px solid var(--line);
+  overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  transition:flex-basis .18s ease,padding .18s ease,opacity .18s ease}
+body.layout-mobile .right .rt{margin-bottom:6px}
+body.layout-mobile .right .rt .h{font-size:11px}
+body.layout-mobile .right .row label{font-size:9px}
+body.layout-mobile .right .numwrap input[type=number]{width:46px;height:20px;font-size:9px}
+body.layout-mobile .right .sec{margin:9px 0 2px}
+
+/* 收起状态（右下角胶囊切换） */
+body.layout-mobile.mbh-lib .left{flex-basis:0;padding-left:0;padding-right:0;
+  border-right:0;overflow:hidden;opacity:0}
+body.layout-mobile.mbh-prop .right{flex-basis:0;padding-left:0;padding-right:0;
+  border-left:0;overflow:hidden;opacity:0}
+
+/* 曲线：贴底浮层（默认收起，点「数据」才弹出） */
+body.layout-mobile .charts{position:fixed;left:0;right:0;bottom:0;z-index:41;display:none;
+  height:104px;padding:5px 8px;gap:8px;align-items:center;
+  background:rgba(255,255,255,.985);border-top:1px solid var(--line);
+  box-shadow:0 -8px 22px rgba(16,32,60,.10)}
+body.layout-mobile.mbo-chart .charts{display:flex}
+body.layout-mobile .charts .cside{flex-direction:column;gap:2px}
+body.layout-mobile .charts .ct{font-size:9.5px}
+body.layout-mobile .charts .tabs button{font-size:8.5px;padding:2px 6px}
+body.layout-mobile .charts #chart{flex:1 1 auto;height:86px}
+body.layout-mobile .charts .cinfo{display:none}
+
+/* 右下角胶囊：元素库 / 属性 / 数据 */
+.mbnav{display:none}
+body.layout-mobile .mbnav{
+  display:flex;position:fixed;right:max(8px,env(safe-area-inset-right,0px));
+  bottom:calc(8px + var(--mbsafe));z-index:46;gap:2px;padding:3px;
+  background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:16px;
+  box-shadow:0 6px 18px rgba(16,32,60,.16);-webkit-tap-highlight-color:transparent;
+}
+body.layout-mobile .mbnav button{
+  display:flex;flex-direction:row;align-items:center;gap:4px;height:26px;padding:0 9px;
+  border-radius:13px;font-size:10px;color:#7C8A9C;background:transparent;
+}
+body.layout-mobile .mbnav button svg{width:14px;height:14px;display:block}
+body.layout-mobile .mbnav button.on{background:#E8F2FF;color:var(--blue);font-weight:700}
+body.layout-mobile.mbo-chart .mbnav{bottom:calc(116px + var(--mbsafe))}
+
+/* 竖屏时提示横过来 */
+.mbrot{display:none}
+body.layout-mobile.mb-portrait .mbrot{
+  display:flex;align-items:center;gap:5px;position:fixed;left:50%;top:48px;
+  transform:translateX(-50%);z-index:47;padding:4px 10px;border-radius:12px;
+  background:rgba(47,125,50,.92);color:#fff;font-size:10px;pointer-events:none;
+  box-shadow:0 4px 14px rgba(23,58,26,.24);white-space:nowrap}
+
+/* 赏饭挂件在手机布局让出右下角胶囊 */
+body.layout-mobile .tipbtn{bottom:calc(44px + var(--mbsafe));right:8px;height:18px;padding:0 7px;font-size:9px}
+body.layout-mobile .tippop{bottom:calc(68px + var(--mbsafe));right:8px;width:150px}
+
+/* 元素卡片：允许一指竖滑滚列表（横向移动才当成"拖元件"） */
+.card[data-add]{touch-action:pan-y}
+
 </style>
 </head>
 <body>
@@ -403,6 +525,11 @@ body::after{
   <div class="seg">
     <button id="modeEdit" class="on">编辑</button>
     <button id="modeRun">运行</button>
+  </div>
+
+  <div class="seg lay" id="segLayout" title="切换页面布局：手机布局＝横屏三栏（元素库 / 画布 / 属性），面板可在右下角胶囊里收起">
+    <button id="layPc" class="on">电脑</button>
+    <button id="layMb">手机</button>
   </div>
 
   <button id="btnStart" class="btn pri">开始</button>
@@ -730,6 +857,24 @@ body::after{
   <div class="cinfo" id="chartInfo"></div>
 </footer>
 
+
+<!-- SECTION: mobile nav -->
+<nav class="mbnav" id="mbNav">
+  <button type="button" data-sheet="lib">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg>
+    <span>元素库</span>
+  </button>
+  <button type="button" data-sheet="prop">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.2" fill="#fff"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="15" cy="17" r="2.2" fill="#fff"/></svg>
+    <span>属性</span>
+  </button>
+  <button type="button" data-sheet="chart">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M7 15l4-5 3 3 5-7"/></svg>
+    <span>数据</span>
+  </button>
+</nav>
+
+<div class="mbrot" id="mbRot">把手机横过来更顺手 ↻</div>
 
 <!-- SECTION: tip -->
 <button class="tipbtn" id="tipBtn" type="button" aria-expanded="false">赏饭</button>
@@ -6950,11 +7095,17 @@ function libPlace(t, cx, cy){
   addObj(t, sx2wx(cx - r.left), sy2wy(cy - r.top));
   return true;
 }
+let libTouch = null;   // 触屏按下但还没判定方向：竖滑＝滚列表，横向移动＝拖元件出来
 document.querySelectorAll(".card[data-add]").forEach(card=>{
   card.addEventListener("pointerdown", (e)=>{
-    if(e.pointerType === "mouse" && e.button !== 0) return;
-    libDrag = { t: card.dataset.add, x0: e.clientX, y0: e.clientY, moved: false, card };
-    libGhost.textContent = nameOf({ type: libDrag.t });
+    if(e.pointerType === "mouse"){
+      if(e.button !== 0) return;
+      libDrag = { t: card.dataset.add, x0: e.clientX, y0: e.clientY, moved: false, card };
+      libGhost.textContent = nameOf({ type: libDrag.t });
+      return;
+    }
+    /* 手指 / 触控笔：先不抢手势，让元素库能一指上下滑 */
+    libTouch = { id: e.pointerId, t: card.dataset.add, x0: e.clientX, y0: e.clientY, card };
   });
   card.addEventListener("dragstart", e=>e.preventDefault());   // 掐掉 SVG 的原生拖拽
   card.addEventListener("click", ()=>{
@@ -6966,12 +7117,28 @@ document.querySelectorAll(".card[data-add]").forEach(card=>{
     addObj(t, cx + (Math.random()-0.5)*0.6, Math.max(0.5, cy));
   });
 });
+function libGhostOn(){
+  libGhost.style.display = "block";
+  document.body.classList.add("libdragging");
+}
 document.addEventListener("pointermove", (e)=>{
+  /* 触屏：竖直方向交给列表滚动，横向才算"把元件拖出去" */
+  if(libTouch && !libDrag && e.pointerId === libTouch.id){
+    const dx = e.clientX - libTouch.x0, dy = e.clientY - libTouch.y0;
+    if(Math.abs(dx) < 12){
+      if(Math.abs(dy) > 12) libTouch = null;    // 竖滑 → 放手让列表滚
+      return;
+    }
+    if(Math.abs(dy) > Math.abs(dx) * 1.2){ libTouch = null; return; }
+    libDrag = { t: libTouch.t, x0: libTouch.x0, y0: libTouch.y0, moved: true, card: libTouch.card };
+    libGhost.textContent = nameOf({ type: libDrag.t });
+    libTouch = null;
+    libGhostOn();
+  }
   if(!libDrag) return;
   if(!libDrag.moved && Math.hypot(e.clientX - libDrag.x0, e.clientY - libDrag.y0) > 5){
     libDrag.moved = true;
-    libGhost.style.display = "block";
-    document.body.classList.add("libdragging");
+    libGhostOn();
   }
   if(libDrag.moved){
     const r = cv.getBoundingClientRect();
@@ -6985,6 +7152,7 @@ document.addEventListener("pointermove", (e)=>{
   }
 });
 document.addEventListener("pointerup", (e)=>{
+  if(libTouch && e.pointerId === libTouch.id) libTouch = null;   // 只是滑了一下列表
   if(!libDrag) return;
   const d = libDrag; libDrag = null;
   libGhost.style.display = "none";
@@ -6997,6 +7165,7 @@ document.addEventListener("pointerup", (e)=>{
   libPlace(d.t, e.clientX, e.clientY);
 });
 document.addEventListener("pointercancel", ()=>{
+  libTouch = null;
   if(!libDrag) return;
   libDrag = null;
   libGhost.style.display = "none";
@@ -7397,6 +7566,100 @@ function gkOpen(){
   });
 }
 $("gkHide").addEventListener("click", gkCardHide);
+
+/* SECTION: layout（电脑 / 手机横屏布局） */
+const MB_HIDE = { lib: "mbh-lib", prop: "mbh-prop" };   // 类名＝这块面板已收起
+function isMobileLayout(){ return document.body.classList.contains("layout-mobile"); }
+function mbSyncNav(){
+  const nav = $("mbNav"); if(!nav) return;
+  nav.querySelectorAll("button").forEach(b=>{
+    const k = b.getAttribute("data-sheet");
+    const on = (k === "chart") ? document.body.classList.contains("mbo-chart")
+                               : (!!MB_HIDE[k] && !document.body.classList.contains(MB_HIDE[k]));
+    b.classList.toggle("on", !!on);
+  });
+}
+function mbSetPanels(hide){
+  Object.keys(MB_HIDE).forEach(k=>document.body.classList.remove(MB_HIDE[k]));
+  (hide || []).forEach(k=>{ if(MB_HIDE[k]) document.body.classList.add(MB_HIDE[k]); });
+  document.body.classList.remove("mbo-chart");
+  mbSyncNav();
+}
+function setPanel(k, on){
+  if(k === "chart") document.body.classList.toggle("mbo-chart", !!on);
+  else if(MB_HIDE[k]) document.body.classList.toggle(MB_HIDE[k], !on);
+  else return;
+  mbSyncNav();
+  clearTimeout(setPanel._t);
+  setPanel._t = setTimeout(()=>{
+    const ch = $("chart");
+    if(ch){ ch.style.width = ""; ch.style.height = ""; }   // 收起时被写成 0x0，先清掉再量
+    resize(); draw(); if(k === "chart") drawChart();
+  }, 70);
+}
+function togglePanel(k){
+  if(k === "chart") setPanel(k, !document.body.classList.contains("mbo-chart"));
+  else setPanel(k, document.body.classList.contains(MB_HIDE[k]));   // 已收起 → 点＝展开
+}
+/* 竖屏时给一条"横过来"的提示（不挡操作） */
+function mbOrientation(){
+  const stg = $("stage");
+  const portrait = window.innerHeight > window.innerWidth + 40;
+  document.body.classList.toggle("mb-portrait", isMobileLayout() && portrait);
+  if(isMobileLayout() && stg && stg.clientWidth < 260 && !document.body.classList.contains("mbh-prop")){
+    document.body.classList.add("mbh-prop"); mbSyncNav();
+  }
+}
+function setLayout(mode, silent){
+  const toMb = (mode === "mobile");
+  if(isMobileLayout() === toMb){ return; }
+  const stg = $("stage");
+  const pw = stg.clientWidth || 0, ph = stg.clientHeight || 0;
+  const frac = ph ? (ph - W.view.oy) / ph : 0.09;   // 地面线距画布底边的相对高度
+  document.body.classList.toggle("layout-mobile", toMb);
+  document.body.dataset.layout = toMb ? "mobile" : "pc";
+  mbSetPanels([]);   // 手机布局默认三栏全开（曲线浮层收起）
+  mbOrientation();
+  const a = $("layPc"), b = $("layMb");
+  if(a) a.classList.toggle("on", !toMb);
+  if(b) b.classList.toggle("on", toMb);
+  let done = false;
+  const apply = ()=>{
+    if(done) return;
+    done = true;
+    const w = stg.clientWidth || 0, h = stg.clientHeight || 0;
+    if(pw && ph && w && h && W && W.view){
+      const kx = w / pw;                       // 保持横向取景范围不变
+      W.view.s = clamp(W.view.s * kx, 18, 420);
+      W.view.ox = W.view.ox * kx;
+      W.view.oy = h * (1 - frac);
+    }
+    const ch0 = $("chart");
+    if(ch0){ ch0.style.width = ""; ch0.style.height = ""; }
+    resize(); draw(); drawChart();
+    if(!silent) toast(toMb ? "已切到手机横屏布局：点右下角胶囊收起 / 展开面板" : "已切回电脑布局");
+  };
+  requestAnimationFrame(()=>requestAnimationFrame(apply));
+  setTimeout(apply, 90);   // rAF 被节流时兜底，保证布局一定重算
+}
+$("layPc").addEventListener("click", ()=>setLayout("pc"));
+$("layMb").addEventListener("click", ()=>setLayout("mobile"));
+if($("mbNav")) $("mbNav").querySelectorAll("button").forEach(b=>{
+  b.addEventListener("click", ()=>togglePanel(b.getAttribute("data-sheet")));
+});
+/* 手机布局：点画布收起曲线浮层（它会盖住画面底部） */
+$("stage").addEventListener("pointerdown", ()=>{
+  if(isMobileLayout() && document.body.classList.contains("mbo-chart")) setPanel("chart", false);
+}, true);
+window.addEventListener("resize", mbOrientation);
+window.addEventListener("orientationchange", ()=>{ setTimeout(mbOrientation, 150); });
+
+/* 小屏首次打开给一句提示（不改变默认的电脑布局） */
+try{
+  if(!window.__noLayoutHint && window.innerWidth < 640 && !isMobileLayout()){
+    setTimeout(()=>{ try{ toast("小屏建议点顶部「手机」切到横屏布局"); }catch(_){} }, 2500);
+  }
+}catch(_){}
 
 /* SECTION: boot */
 function boot(){
