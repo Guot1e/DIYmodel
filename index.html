@@ -386,6 +386,17 @@ body::after{
 .touchui .tipbtn{height:32px;padding:0 14px;font-size:12.5px;bottom:30px}
 .touchui .tippop{bottom:70px;width:216px}
 
+/* ===== 力学 / 电磁场 模式 ===== */
+.seg.em{background:#EDF0FB;margin-left:2px}
+.seg.em button{color:#5A6B8C}
+.seg.em button.on{background:#3F5BD9;color:#fff}
+body:not(.em-mode) .emgrp{display:none}
+#swNoG{display:none}
+body.em-mode #swNoG{display:flex;border-color:#D3DBF6;background:#F4F6FE}
+body.em-mode #swNoG.on{background:#E8EDFE}
+body.em-mode #swNoG .dot::after{background:#3F5BD9}
+body.em-mode .left .grp.emgrp{color:#3F5BD9}
+
 /* ===== 页面布局切换：电脑 / 手机（打开时默认电脑） ===== */
 .seg.lay{background:#EDF3EA;margin-left:2px}
 .seg.lay button{color:#6E8A70}
@@ -527,6 +538,11 @@ body.layout-mobile .tippop{bottom:calc(68px + var(--mbsafe));right:8px;width:150
     <button id="modeRun">运行</button>
   </div>
 
+  <div class="seg em" id="segField" title="电磁场模式：元素库出现「磁场 / 电场」，物体可设电荷量 q；默认不计重力（高考带电粒子题的通常约定）">
+    <button id="mdMech" class="on">力学</button>
+    <button id="mdEmf">电磁场</button>
+  </div>
+
   <div class="seg lay" id="segLayout" title="切换页面布局：手机布局＝横屏三栏（元素库 / 画布 / 属性），面板可在右下角胶囊里收起">
     <button id="layPc" class="on">电脑</button>
     <button id="layMb">手机</button>
@@ -550,6 +566,9 @@ body.layout-mobile .tippop{bottom:calc(68px + var(--mbsafe));right:8px;width:150
     <span>质点</span>
     <span class="dot"></span>
     <span style="color:#A79FC0">非质点</span>
+  </div>
+  <div class="sw on" id="swNoG" title="电磁场模式：不计重力（课本里带电粒子通常忽略重力）">
+    <span>不计重力</span><span class="dot"></span>
   </div>
   <button class="btn" id="btnUndo" title="撤销 Ctrl+Z">↶</button>
   <button class="btn" id="btnRedo" title="重做 Ctrl+Y">↷</button>
@@ -656,6 +675,18 @@ body.layout-mobile .tippop{bottom:calc(68px + var(--mbsafe));right:8px;width:150
       <div class="card" data-add="belt">
         <svg width="24" height="24" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="6" rx="3" fill="#EDF3FA" stroke="#34495E" stroke-width="1.6"/><line x1="9" y1="12" x2="15" y2="12" stroke="#2F6FED" stroke-width="1.6"/><path d="M15 9.6L18 12L15 14.4Z" fill="#2F6FED"/></svg>
         <div><div class="cn">传送带</div><div class="cd">恒速带面</div></div>
+      </div>
+    </div>
+
+    <div class="grp emgrp">场类（电磁场模式）</div>
+    <div class="lib emgrp">
+      <div class="card" data-add="bfield">
+        <svg width="24" height="24" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="1.5" fill="#F3F0FF" stroke="#7C6BD6" stroke-width="1.2" stroke-dasharray="3 2"/><path d="M6 8.6l3 3M9 8.6l-3 3M15 8.6l3 3M18 8.6l-3 3M6 15.6l3 3M9 15.6l-3 3" stroke="#5B4FCF" stroke-width="1.1"/><circle cx="16.5" cy="17.1" r="1.7" fill="none" stroke="#5B4FCF" stroke-width="1.1"/><circle cx="16.5" cy="17.1" r="0.6" fill="#5B4FCF"/></svg>
+        <div><div class="cn">磁场</div><div class="cd">⊗ 向里 / ⊙ 向外</div></div>
+      </div>
+      <div class="card" data-add="efield">
+        <svg width="24" height="24" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="1.5" fill="#ECFAF7" stroke="#0E8C7F" stroke-width="1.2" stroke-dasharray="3 2"/><path d="M7 16V8M7 8l-1.8 2.2M7 8l1.8 2.2" stroke="#0E8C7F" stroke-width="1.3" fill="none"/><path d="M12 16V8M12 8l-1.8 2.2M12 8l1.8 2.2" stroke="#0E8C7F" stroke-width="1.3" fill="none"/><path d="M17 16V8M17 8l-1.8 2.2M17 8l1.8 2.2" stroke="#0E8C7F" stroke-width="1.3" fill="none"/></svg>
+        <div><div class="cn">电场</div><div class="cd">匀强电场 · 可转方向</div></div>
       </div>
     </div>
 
@@ -770,6 +801,16 @@ body.layout-mobile .tippop{bottom:calc(68px + var(--mbsafe));right:8px;width:150
         </span>
       </div>
       <div class="note" style="margin:4px 0 8px">方向口径：0° 向右、180°（或 -180°）向左、90° 向上、-90° 向下</div></div>
+
+      <div class="row" id="rowQ"><label>电荷量 q</label><input type="range" id="rQ" min="-10" max="10" step="0.1"><span class="numwrap"><input type="number" id="nQ" step="0.1" style="width:52px"></span><span style="font-size:10.5px;color:#8a94a3">mC</span></div>
+
+      <div class="row" id="rowB"><label>磁感应强度 B</label><input type="range" id="rB" min="0" max="5" step="0.05"><span class="numwrap"><input type="number" id="nB" step="0.05" style="width:52px"></span><span style="font-size:10.5px;color:#8a94a3">T</span></div>
+      <div class="row" id="rowBDir"><label>磁场方向</label><button class="btn" id="btnBDir" style="width:126px;justify-content:center">⊗ 垂直纸面向里</button></div>
+      <div class="row" id="rowE"><label>场强 E</label><input type="range" id="rE" min="0" max="50" step="0.5"><span class="numwrap"><input type="number" id="nE" step="0.5" style="width:52px"></span><span style="font-size:10.5px;color:#8a94a3">N/C</span></div>
+      <div class="row" id="rowEDir"><label>电场方向 °</label><input type="range" id="rEDir" min="-180" max="180" step="5"><span class="numwrap"><input type="number" id="nEDir" step="5" style="width:52px"></span></div>
+      <div class="row" id="rowFShape"><label>区域形状</label><select id="selFShape" style="width:130px">
+        <option value="rect">矩形区域</option><option value="circle">圆形区域</option>
+      </select></div>
 
       <div class="row"><label>位置 x / y</label>
         <span style="display:flex;gap:6px;width:180px">
@@ -926,6 +967,7 @@ const nid = () => "o" + (uid++);
 function emptyWorld(){
   return {
     g: GRAV_DEFAULT,
+    noG: false,            // 电磁场模式「不计重力」：带电粒子题的通常约定
     pointMass: true,
     collision: "elastic",
     integrator: "verlet",
@@ -982,7 +1024,12 @@ const DEF = {
   wall:  { type:"wall",  mu:0.1 },
   anchor:{ type:"anchor" },
   pulley:{ type:"pulley", r:0.18, fixed:1, m:0.2 },
-  glue:  { type:"glue",  w:0.22, h:0.062 }
+  glue:  { type:"glue",  w:0.22, h:0.062 },
+  /* 电磁场：不是刚体，只提供「区域内的场」。
+     B 只有「向里 / 向外」两种（垂直纸面），与课本的 ⊗ / ⊙ 一致；
+     E 在纸面内，方向角按 0°=向右、90°=向上。 */
+  bfield:{ type:"bfield", shape:"rect", w:2.6, h:1.8, B:0.5, dir:"in" },
+  efield:{ type:"efield", shape:"rect", w:2.6, h:1.8, E:5, ang:0 }
 };
 
 function makeObj(type, x, y){
@@ -996,6 +1043,7 @@ function makeObj(type, x, y){
   o.fx = 0; o.fy = 0;        // 外力
   o.ang = 0;                 // 朝向（1/4弧槽/滑轮/细杆）
   o.omg = 0;
+  if(o.q === undefined) o.q = 0;   // 电荷量（C），0＝不带电
   return o;
 }
 
@@ -1553,6 +1601,16 @@ function hitTest(wx, wy){
       if(polyEdgeDist(wx,wy,poly) < pad + 0.02) return o;
     }
   }
+  /* 场区域：点框里任何位置都能选中、能拖。上层场的内部优先于下层场的边框 */
+  const ftol = 9 / W.view.s;
+  let borderHit = null;
+  for(let i=W.objs.length-1;i>=0;i--){
+    const o = W.objs[i];
+    if(o.type !== "bfield" && o.type !== "efield") continue;
+    if(fieldContains(o, wx, wy)) return o;
+    if(!borderHit && fieldBorderHit(o, wx, wy, ftol)) borderHit = o;
+  }
+  if(borderHit) return borderHit;
   if(selId){
     const s = byId(selId);
     if(s && isBody(s)){
@@ -1561,6 +1619,60 @@ function hitTest(wx, wy){
     }
   }
   return null;
+}
+function fieldBorderHit(o, wx, wy, tol){
+  if(o.shape === "circle"){
+    const R = Math.max(0.05, (o.w || 2.6) / 2);
+    return Math.abs(Math.hypot(wx - o.x, wy - o.y) - R) <= tol;
+  }
+  const bx = fieldBox(o);
+  if(wx < bx.x - tol || wx > bx.x + bx.w + tol) return false;
+  if(wy < bx.y - tol || wy > bx.y + bx.h + tol) return false;
+  const inside = wx > bx.x + tol && wx < bx.x + bx.w - tol &&
+                 wy > bx.y + tol && wy < bx.y + bx.h - tol;
+  return !inside;
+}
+function fieldContains(o, wx, wy){
+  if(o.shape === "circle") return Math.hypot(wx - o.x, wy - o.y) <= Math.max(0.05, (o.w || 2.6)/2);
+  const bx = fieldBox(o);
+  return wx >= bx.x && wx <= bx.x + bx.w && wy >= bx.y && wy <= bx.y + bx.h;
+}
+/* 选中场区域时四角的小方块：按住它拖 = 直接改大小 */
+function fieldHandles(o){
+  const bx = fieldBox(o);
+  return [{x:bx.x, y:bx.y}, {x:bx.x+bx.w, y:bx.y},
+          {x:bx.x+bx.w, y:bx.y+bx.h}, {x:bx.x, y:bx.y+bx.h}];
+}
+function fieldHandleAt(wx, wy){
+  const o = selId ? byId(selId) : null;
+  if(!o || (o.type !== "bfield" && o.type !== "efield")) return null;
+  const tol = 12 / W.view.s;
+  const hs = fieldHandles(o);
+  for(let i=0;i<hs.length;i++)
+    if(Math.abs(wx - hs[i].x) <= tol && Math.abs(wy - hs[i].y) <= tol) return { o:o, i:i };
+  return null;
+}
+/* 拖角过程中把面板的宽/高数字同步过去（不重建整个面板，避免抢焦点） */
+function syncFieldSizeInputs(o){
+  const rw = $("rW"), rh = $("rH"), nw = $("nW"), nh = $("nH");
+  if(rw){ rw.value = o.w; }
+  if(nw){ nw.value = (+o.w.toFixed(2)).toString(); }
+  if(rh && o.shape !== "circle"){ rh.value = o.h; }
+  if(nh && o.shape !== "circle"){ nh.value = (+o.h.toFixed(2)).toString(); }
+}
+/* 拖角改大小：对角那个角钉住不动 */
+function applyFieldResize(o, rs, wx, wy){
+  const MIN = 0.4;
+  const w = Math.max(MIN, Math.abs(wx - rs.ax)), h = Math.max(MIN, Math.abs(wy - rs.ay));
+  const sx = (wx >= rs.ax ? 1 : -1), sy = (wy >= rs.ay ? 1 : -1);
+  if(o.shape === "circle"){
+    const R = Math.max(w, h) / 2;
+    o.w = o.h = 2*R;
+    o.x = rs.ax + sx*R; o.y = rs.ay + sy*R;
+  } else {
+    o.w = w; o.h = h;
+    o.x = rs.ax + sx*w/2; o.y = rs.ay + sy*h/2;
+  }
 }
 function segDist(px,py,x1,y1,x2,y2){
   const dx=x2-x1, dy=y2-y1;
@@ -1996,11 +2108,71 @@ function norm(x, y){
   return d < 1e-9 ? {x:0, y:0} : {x:x/d, y:y/d};
 }
 
-/* 重力 + 外力 */
+/* ---------- 电磁场 ---------- */
+/* 点是否在某个场区域内（矩形 / 圆形） */
+function inField(o, x, y){
+  if(o.shape === "circle"){
+    const R = Math.max(0.05, (o.w || 2) / 2);
+    return Math.hypot(x - o.x, y - o.y) <= R;
+  }
+  const hw = (o.w || 2) / 2, hh = (o.h || 1.6) / 2;
+  return Math.abs(x - o.x) <= hw && Math.abs(y - o.y) <= hh;
+}
+/* 叠加区域内所有场：Ex、Ey（N/C）、Bz（T，+ 为垂直纸面向外 / ⊙，- 为向里 / ⊗） */
+function fieldAt(x, y){
+  let Ex = 0, Ey = 0, Bz = 0;
+  for(let i = 0; i < W.objs.length; i++){
+    const o = W.objs[i];
+    if(o.type !== "bfield" && o.type !== "efield") continue;
+    if(!inField(o, x, y)) continue;
+    if(o.type === "bfield"){
+      Bz += (o.dir === "out" ? 1 : -1) * (o.B || 0);
+    } else {
+      const a = (o.ang || 0) * Math.PI / 180;
+      Ex += (o.E || 0) * Math.cos(a);
+      Ey += (o.E || 0) * Math.sin(a);
+    }
+  }
+  return { Ex: Ex, Ey: Ey, Bz: Bz };
+}
+function hasField(){
+  for(let i = 0; i < W.objs.length; i++){
+    const t = W.objs[i].type;
+    if(t === "bfield" || t === "efield") return true;
+  }
+  return false;
+}
+/* 磁场把速度整体转一个小角度：q v×B 只改方向不改大小（磁场不做功）。
+   φ = -qBz/m·dt 是常 B 下的解析解，比"把力当加速度"稳得多，转一圈半径不漂。 */
+function magTurn(o, dt){
+  const q = o.q || 0;
+  if(!q) return;
+  const f = fieldAt(o.x, o.y);
+  if(!f.Bz) return;
+  const t = physOwner(o) || o;
+  const m = totalMassOf(o) || 1;
+  const phi = -(q * f.Bz / m) * dt;      // 正角＝逆时针（数学正向）
+  const c = Math.cos(phi), sn = Math.sin(phi);
+  const vx = t.vx || 0, vy = t.vy || 0;
+  t.vx = vx * c - vy * sn;
+  t.vy = vx * sn + vy * c;
+  if(t !== o){ o.vx = t.vx; o.vy = t.vy; }
+}
+
+/* 重力 + 外力 + 电场力 */
 function accelOf(o){
   if(!isDyn(o)) return {ax:0, ay:0};
   const m = totalMassOf(o) || 1;         // 结合件质量计入车体
-  return { ax:((o.fx||0) + (o._fsx||0))/m, ay:-W.g + ((o.fy||0) + (o._fsy||0))/m };
+  const gy = W.noG ? 0 : -W.g;
+  let ax = ((o.fx||0) + (o._fsx||0))/m;
+  let ay = gy + ((o.fy||0) + (o._fsy||0))/m;
+  const q = o.q || 0;
+  if(q){
+    const f = fieldAt(o.x, o.y);
+    ax += q * f.Ex / m;
+    ay += q * f.Ey / m;
+  }
+  return { ax: ax, ay: ay };
 }
 
 /* 物体沿方向 (nx,ny) 的支撑半宽（含倾角、含球/多边形） */
@@ -2866,18 +3038,23 @@ function substep(h){
   }
 
   const mode = W.integrator || "verlet";
+  const emOn = hasField();
   if(mode === "euler"){
     for(const o of dyn){
       const a = accelOf(o);
       o.vx += a.ax*h; o.vy += a.ay*h;
+      if(emOn) magTurn(o, h*0.5);
       o.x  += o.vx*h; o.y  += o.vy*h;
+      if(emOn) magTurn(o, h*0.5);
     }
   } else {
     // 速度 Verlet（RK4 对"常加速度"解析等价；这里统一用辛式半步）
     for(const o of dyn){
       const a = accelOf(o);
       o.vx += 0.5*a.ax*h; o.vy += 0.5*a.ay*h;
+      if(emOn) magTurn(o, h*0.5);
       o.x  += o.vx*h;     o.y  += o.vy*h;
+      if(emOn) magTurn(o, h*0.5);
     }
   }
 
@@ -3059,6 +3236,112 @@ function draw(){
     dragVisualEnd(vis);               // 无论如何都还原真实坐标
   }
 }
+/* ---------- 电磁场绘制：与课本一致（⊗ 向里、⊙ 向外、匀强电场用平行箭头） ---------- */
+/* 有没有另一种场压在同一块区域上（速度选择器那种正交场）：有的话符号要错开画 */
+function fieldTwin(o){
+  const a = fieldBox(o);
+  for(let i = 0; i < W.objs.length; i++){
+    const p = W.objs[i];
+    if(p === o) continue;
+    if(o.type === "bfield" ? p.type !== "efield" : p.type !== "bfield") continue;
+    const b = fieldBox(p);
+    if(Math.abs(a.x + a.w/2 - (b.x + b.w/2)) < (a.w + b.w)/2 * 0.75 &&
+       Math.abs(a.y + a.h/2 - (b.y + b.h/2)) < (a.h + b.h)/2 * 0.75) return p;
+  }
+  return null;
+}
+function fieldBox(o){
+  const w = o.w || 2, h = (o.shape === "circle" ? w : (o.h || 1.6));
+  return { x: o.x - w/2, y: o.y - h/2, w: w, h: h };
+}
+function drawBSym(px, py, out){
+  ctx.strokeStyle = "#5B4FCF"; ctx.fillStyle = "#5B4FCF"; ctx.lineWidth = 1.25;
+  const r = 3.1;
+  if(out){
+    ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI*2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(px, py, 1.15, 0, Math.PI*2); ctx.fill();
+  } else {
+    ctx.beginPath();
+    ctx.moveTo(px-r, py-r); ctx.lineTo(px+r, py+r);
+    ctx.moveTo(px+r, py-r); ctx.lineTo(px-r, py+r);
+    ctx.stroke();
+  }
+}
+function drawField(o){
+  const s = W.view.s;
+  const isB = (o.type === "bfield");
+  const tint = isB ? "124,107,214" : "14,140,127";
+  const sel = (selId === o.id);
+  const bx = fieldBox(o);
+  const cx = wx2sx(o.x), cy = wy2sy(o.y);
+  const pw = bx.w * s, ph = bx.h * s;
+  ctx.save();
+  ctx.beginPath();
+  if(o.shape === "circle") ctx.arc(cx, cy, pw/2, 0, Math.PI*2);
+  else ctx.rect(cx - pw/2, cy - ph/2, pw, ph);
+  ctx.fillStyle = "rgba(" + tint + ",.05)";
+  ctx.fill();
+  ctx.setLineDash([6, 4]);
+  ctx.strokeStyle = sel ? "#2F6FED" : "rgba(" + tint + ",.72)";
+  ctx.lineWidth = sel ? 1.9 : 1.3;
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // 符号阵列：屏幕上固定间距，缩放视角时疏密不变
+  const stepPx = clamp(0.42*s, 17, 30);
+  const sw = stepPx / s;
+  const R = bx.w/2;
+  /* 同一块区域里还有另一种场：电场箭头错开半格，别压在 ⊗ / ⊙ 上 */
+  const twin = fieldTwin(o);
+  const sh = (twin && !isB) ? 0.5 : 0;
+  for(let yy = bx.y + sw*(0.55 + sh); yy <= bx.y + bx.h - sw*0.2; yy += sw){
+    for(let xx = bx.x + sw*(0.55 + sh); xx <= bx.x + bx.w - sw*0.2; xx += sw){
+      if(o.shape === "circle" && Math.hypot(xx - o.x, yy - o.y) > R - sw*0.45) continue;
+      const px = wx2sx(xx), py = wy2sy(yy);
+      if(isB) drawBSym(px, py, o.dir === "out");
+      else {
+        const a = (o.ang || 0) * Math.PI/180;
+        const ux = Math.cos(a), uy = -Math.sin(a);
+        arrow(px - ux*6.5, py - uy*6.5, px + ux*6.5, py + uy*6.5, "#0E8C7F", 1.2);
+      }
+    }
+  }
+  // 标签：B = 0.50 T ⊗ / E = 5.0 N/C
+  const txt = isB ? ("B = " + (o.B||0).toFixed(2) + " T " + (o.dir === "out" ? "⊙" : "⊗"))
+                  : ("E = " + (o.E||0).toFixed(1) + " N/C");
+  ctx.font = "700 12.5px system-ui"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+  const tw = ctx.measureText(txt).width;
+  let lx = cx - pw/2 + 8, ly = cy + ph/2 - 11;
+  if(twin && !isB) ly = cy - ph/2 + 11;    // 正交场并存：E 的标签放顶上，别压住 B
+  if(tw + 28 > pw){                        // 区域太窄：标签挪到框外左上
+    lx = cx - pw/2;
+    ly = cy + ph/2 + 11;
+  }
+  ctx.fillStyle = "rgba(255,255,255,.95)";
+  ctx.strokeStyle = isB ? "rgba(75,63,176,.4)" : "rgba(11,122,110,.4)";
+  ctx.lineWidth = 1;
+  roundRect(ctx, lx - 5, ly - 10.5, tw + 12, 21, 5); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = isB ? "#4B3FB0" : "#0B7A6E";
+  ctx.fillText(txt, lx, ly);
+  ctx.restore();
+}
+/* 带电体右上角的 + / − 小徽标 */
+function drawChargeTag(o){
+  const q = o.q || 0;
+  if(!q) return;
+  const x = wx2sx(o.x), y = wy2sy(o.y);
+  const off = (o.type === "ball" ? (o.r||0.1) : (o.h||0.3)/2) * W.view.s + 10;
+  const px = x + off*0.72, py = y - off*0.72;
+  ctx.save();
+  ctx.beginPath(); ctx.arc(px, py, 7.4, 0, Math.PI*2);
+  ctx.fillStyle = q > 0 ? "#FDECEC" : "#EAF0FD"; ctx.fill();
+  ctx.strokeStyle = q > 0 ? "#D9534F" : "#3B6FD4"; ctx.lineWidth = 1.4; ctx.stroke();
+  ctx.fillStyle = q > 0 ? "#C9302C" : "#2A55B8";
+  ctx.font = "bold 11px system-ui"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(q > 0 ? "+" : "\u2212", px, py + 0.5);
+  ctx.restore();
+}
+
 function drawScene(){
   const w = cv.clientWidth, h = cv.clientHeight;
   ctx.clearRect(0,0,w,h);
@@ -3066,6 +3349,8 @@ function drawScene(){
 
   if(W.grid) drawGrid(w,h);
   drawGround();
+  /* 场区域画在物体下面：虚线框 + 符号，物体落在场里也看得清 */
+  W.objs.forEach(o=>{ if(o.type==="bfield" || o.type==="efield") drawField(o); });
   W.objs.forEach(o=>{ if(o.type==="wall") drawWall(o); else if(o.type==="deck") drawDeck(o); else if(o.type==="belt") drawBelt(o); });
   W.objs.forEach(o=>{ if(o.type==="rod") drawRod(o); });
   W.objs.forEach(o=>{ if(o.type==="anchor") drawAnchorObj(o); });
@@ -3077,6 +3362,7 @@ function drawScene(){
   W.links.forEach(L=>{ if(L.type==="spring") drawSpring(L); });
   W.objs.forEach(o=>{ if(isBody(o)&&W.trail) drawTrail(o); });
   W.objs.forEach(o=>{ if(isBody(o)) drawVectors(o); });
+  W.objs.forEach(o=>{ if(isBody(o)) drawChargeTag(o); });
 
   if(selId) drawSelection();
   if(wireMode) drawAnchors();
@@ -3384,7 +3670,7 @@ function snapFace(o, opts){
 
 function drawWall(o){
   const x = wx2sx(o.x);
-  const yTop = wy2sy(groundY(o.x)+3.2), yBot = wy2sy(groundY(o.x));
+  const yTop = wy2sy(groundY(o.x)+(o.h || 3.2)), yBot = wy2sy(groundY(o.x));
   ctx.save();
   ctx.strokeStyle = "#34495E"; ctx.lineWidth = 2.6;
   ctx.beginPath(); ctx.moveTo(x,yBot); ctx.lineTo(x,yTop); ctx.stroke();
@@ -3868,6 +4154,32 @@ function label(t,x,y,color){
 
 function drawSelection(){
   const o = byId(selId); if(!o) return;
+  if(o.type === "bfield" || o.type === "efield"){
+    /* 场区域：框已用蓝框高亮，四角再画缩放手柄 */
+    ctx.save();
+    ctx.setLineDash([]);
+    fieldHandles(o).forEach(q=>{
+      const px = wx2sx(q.x), py = wy2sy(q.y);
+      ctx.beginPath(); ctx.rect(px - 3.8, py - 3.8, 7.6, 7.6);
+      ctx.fillStyle = "#fff"; ctx.fill();
+      ctx.strokeStyle = "#2F6FED"; ctx.lineWidth = 1.5; ctx.stroke();
+    });
+    /* 正在拖角：指针旁报一下当前尺寸，心里有数 */
+    if(drag && drag.resize && drag.id === o.id){
+      const txt = o.w.toFixed(2) + " × " + o.h.toFixed(2) + " m";
+      ctx.font = "700 12px system-ui"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      const tw = ctx.measureText(txt).width;
+      let bx = mouse.x + 14, by = mouse.y - 22;
+      if(bx + tw + 14 > cv.clientWidth) bx = mouse.x - tw - 22;
+      if(by < 12) by = mouse.y + 24;
+      ctx.fillStyle = "rgba(47,111,237,.94)";
+      roundRect(ctx, bx, by - 10, tw + 13, 20, 5); ctx.fill();
+      ctx.fillStyle = "#fff";
+      ctx.fillText(txt, bx + 6.5, by + 0.5);
+    }
+    ctx.restore();
+    return;
+  }
   ctx.save();
   ctx.strokeStyle = "#2F6FED"; ctx.lineWidth = 1.2; ctx.setLineDash([4,3]);
   if(isBody(o) && o.type!=="ball"){
@@ -3920,7 +4232,7 @@ function drawAnchors(){
 function nameOf(o){
   const n = { block:"物块", ball:"小球", cart:"小车", shape:"1/4弧槽", poly:"自定义形状",
     rope:"细线", rod:"细杆", ground:"地面", wall:"墙壁", anchor:"固定点", pulley:"滑轮",
-    deck:"平台", belt:"传送带", glue:"胶块" };
+    deck:"平台", belt:"传送带", glue:"胶块", bfield:"磁场区域", efield:"电场区域" };
   if(o && o.half) return "1/2弧槽";
   if(o && o.ring) return "圆环轨道";
   return n[o.type] || o.type;
@@ -4205,6 +4517,10 @@ function inObjArea(o, wx, wy){
     const t = clamp(((wx - e.a.x)*vx + (wy - e.a.y)*vy)/L2, 0, 1);
     return dist(e.a.x + t*vx, e.a.y + t*vy, wx, wy) <= 0.17;
   }
+  if(o.type === "bfield" || o.type === "efield"){
+    if(o.shape === "circle") return dist(o.x, o.y, wx, wy) <= (o.w||2.6)/2 + 0.03;
+    return Math.abs(wx - o.x) <= (o.w||2.6)/2 + 0.03 && Math.abs(wy - o.y) <= (o.h||1.8)/2 + 0.03;
+  }
   if(o.ring) return dist(o.x, o.y, wx, wy) <= Math.min(o.R||0.5, Math.min(o.w||1, o.h||1)/2) + 0.14;
   const hw = (o.w||0.2)/2, hh = (o.h||0.2)/2;
   return Math.abs(wx - o.x) <= hw + 0.03 && Math.abs(wy - o.y) <= hh + 0.03;
@@ -4252,6 +4568,11 @@ function applyObjScale(b, k){
     o.R = clamp(b.R * s2, 0.06, 6);
     o.w = Math.max(0.15, o.R); o.h = Math.max(0.1, o.R);
     o.y = low + o.h/2;
+  } else if(o.type === "bfield" || o.type === "efield"){
+    o.w = clamp(b.w * s2, 0.3, 12);
+    o.h = clamp((b.h || b.w) * s2, 0.3, 12);
+    if(o.shape === "circle") o.h = o.w;
+    o.x = b.x; o.y = b.y;                        // 场区域以中心缩放
   } else {
     const low = b.y - b.h/2;                     // 矩形类：底边与水平中心钉住
     o.w = clamp(b.w * s2, 0.03, 12);
@@ -4349,6 +4670,19 @@ cv.addEventListener("pointerdown", (e)=>{
   mouse.down = true;
   mouse.panning = (e.button===2 || e.button===1 || e.shiftKey);
 
+  /* 场区域四角的缩放手柄：按住直接改大小，不要走普通拖动 */
+  if(!mouse.panning && !running){
+    const fh = fieldHandleAt(mouse.wx, mouse.wy);
+    if(fh){
+      pushUndo();
+      const hs = fieldHandles(fh.o);
+      const opp = [2,3,0,1][fh.i];
+      drag = { id:fh.o.id, resize:{ ax:hs[opp].x, ay:hs[opp].y } };
+      syncPanel(); draw();
+      return;
+    }
+  }
+
   if(wireMode){
     const a = nearestAnchor(mouse.wx, mouse.wy, 0.14);
     if(a){
@@ -4406,7 +4740,7 @@ function clearStage(){
   pushUndo();
   if(wireMode) endWire(true);
   const view = { ox:W.view.ox, oy:W.view.oy, s:W.view.s };
-  const keep = { g:W.g, unitLen:W.unitLen, trail:W.trail, forces:W.forces,
+  const keep = { g:W.g, noG:W.noG, unitLen:W.unitLen, trail:W.trail, forces:W.forces,
                  vels:W.vels, grid:W.grid, collision:W.collision, pointMass:W.pointMass,
                  integrator:W.integrator, dur:W.dur };
   W = emptyWorld();
@@ -4451,6 +4785,10 @@ cv.addEventListener("pointermove", (e)=>{
   if(mouse.down && drag && !running){
     $("btnTrash").classList.toggle("hot", inTrash(e.clientX, e.clientY));
   }
+  if(!mouse.down && (e.pointerType === "mouse" || !e.pointerType)){
+    const fh = fieldHandleAt(sx2wx(evtPos(e).x), sy2wy(evtPos(e).y));
+    cv.style.cursor = fh ? (fh.i % 2 ? "nesw-resize" : "nwse-resize") : "";
+  }
   const p = evtPos(e);
   mouse.x = p.x; mouse.y = p.y;
   mouse.wx = sx2wx(p.x); mouse.wy = sy2wy(p.y);
@@ -4460,7 +4798,11 @@ cv.addEventListener("pointermove", (e)=>{
   } else if(mouse.down && drag && !running){
     const o = byId(drag.id);
     if(o){
-      if(o.type==="ground"){ o.y = Math.round((mouse.wy - drag.dy)/0.05)*0.05; }
+      if(drag.resize){
+        applyFieldResize(o, drag.resize, mouse.wx, mouse.wy);
+        syncFieldSizeInputs(o);          // 面板的宽/高实时跟着走
+        draw();                          // 画面每帧跟随，不要等松手才刷
+      } else if(o.type==="ground"){ o.y = Math.round((mouse.wy - drag.dy)/0.05)*0.05; }
       else if(o.type==="wall"){ o.x = mouse.wx - drag.dx; }
       else {
         const nxw = mouse.wx + drag.dx, nyw = mouse.wy + drag.dy;
@@ -4524,6 +4866,7 @@ cv.addEventListener("pointerup", (e)=>{
   mouse.down = false; mouse.panning = false; drag = null;
   if(dragVis && !dragRaf) dragRaf = requestAnimationFrame(dragAnimTick);   // 收尾：平滑落位
   if(!running){ syncPanel(); draw(); }                                     // 拖完把面板的 x/y 刷成新位置
+  if(cv.style.cursor) cv.style.cursor = "";
 });
 cv.addEventListener("contextmenu", e=>e.preventDefault());
 /* 触屏长按不弹系统菜单（希沃/安卓平板上长按 0.5 s 就会弹，会把拖拽打断） */
@@ -4890,6 +5233,10 @@ let dragVis = null, dragRaf = 0;
 
 /* 实体轴对齐包围盒（世界坐标） */
 function boundsOf(o){
+  if(o.type==="bfield" || o.type==="efield"){
+    const w = o.w || 2.6, h = (o.shape === "circle" ? w : (o.h || 1.8));
+    return { x0:o.x-w/2, x1:o.x+w/2, y0:o.y-h/2, y1:o.y+h/2 };
+  }
   if(o.type==="ball") return { x0:o.x-o.r, x1:o.x+o.r, y0:o.y-o.r, y1:o.y+o.r };
   if(o.type==="block" || o.type==="cart")
     return { x0:o.x-o.w/2, x1:o.x+o.w/2, y0:o.y-o.h/2, y1:o.y+o.h/2 };
@@ -5312,8 +5659,11 @@ const P = {
 const ROW_VIS = {
   rowMass:  "body",            rowVel:   "body",            rowAng:    "body",
   rowForce: "body",            rowFdir:  "body",
-  rowRadius:"ball pulley",     rowWH:    "block cart shape poly deck belt",
-  rowH:     "block cart shape poly",
+  rowQ:     "body",
+  rowB:     "bfield",  rowBDir: "bfield",
+  rowE:     "efield",  rowEDir:"efield",  rowFShape:"bfield efield",
+  rowRadius:"ball pulley",     rowWH:    "block cart shape poly deck belt bfield efield",
+  rowH:     "block cart shape poly bfield efield",
   rowSlotR: "shape",           rowOrient:"shape",           rowTangent:"shape",
   rowSlide: "shape",           rowBind:  "shape",
   rowWallE: "wall",            rowMu:    "ground wall deck belt",     rowTilt:   "ground deck belt",
@@ -5341,6 +5691,7 @@ function applyRowVisibility(t, hasMass, o){
     ["rowOrient", "rowTangent", "rowBind", "rowSlide", "rowWH", "rowH"].forEach(id=>$(id).classList.add("hidden"));
     $("vBind").classList.add("hidden");
   }
+  if(o && (t === "bfield" || t === "efield") && o.shape === "circle") $("rowH").classList.add("hidden");
   $("vRadiusNote").classList.toggle("hidden", t !== "ball");
   $("lbRadius").dataset.len = t === "pulley" ? "滑轮半径" : "半径";
   $("lbRadius").textContent = $("lbRadius").dataset.len + " " + lenUnit();
@@ -5400,6 +5751,7 @@ function syncPanel(){
   syncPanelPosition(o);              // 位置
   syncPanelColor(o, t);              // 颜色
   syncPanelSurface(o, t);            // 摩擦、倾角、车面摩擦、滑轮是否固定
+  syncPanelField(o);                 // 电荷量 / 磁感应强度 / 场强
 
   $("cForce").checked = W.forces;
   $("cVel").checked = W.vels;
@@ -5415,7 +5767,10 @@ function syncPanelSize(o, t, hasMass){
     setRange("rRadius", o.r, 0.02, 1.5, running);
     $("vRadiusNote").textContent =
       W.pointMass ? "质点模式：只算平动，转动惯量不参与计算" : "实心球  I = 2/5·m·r²";
+  }else if(t !== "shape" || !o.half){
+    $("vRadiusNote").textContent = "";            // 别的对象不留空提示条
   }
+  $("vRadiusNote").classList.toggle("hidden", !$("vRadiusNote").textContent.trim());
   if(t === "pulley") setRange("rRadius", o.r, 0.05, 0.8, running);
 
   if(t === "poly" && o.verts && o.verts.length >= 3 &&
@@ -5426,6 +5781,17 @@ function syncPanelSize(o, t, hasMass){
       by0=Math.min(by0,v[1]); by1=Math.max(by1,v[1]);
     });
     o.w = +(bx1-bx0).toFixed(3); o.h = +(by1-by0).toFixed(3);
+  }
+  if(t === "bfield" || t === "efield"){
+    setRange("rW", o.w || 2.6, 0.4, 8, running);
+    if(o.shape !== "circle") setRange("rH", o.h || 1.8, 0.4, 8, running);
+  }
+  if(hasMass){
+    const qm = (o.q || 0) * 1000;                 // C → mC
+    setRange("rQ", qm, -10, 10, running);
+    const nq = $("nQ");
+    nq.value = (Math.abs(qm) < 5e-4 ? "0" : String(+qm.toFixed(4)));
+    nq.disabled = running;
   }
   if(t === "block" || t === "cart" || t === "shape" || t === "poly" || t === "deck" || t === "belt"){
     // 宽 = 板长 / 块宽；平台的板厚固定，不再提供「高」的调节
@@ -5459,6 +5825,9 @@ function syncPanelSize(o, t, hasMass){
     setRange("rRodLen", o.len || 1.4, 0.4, 3, running);
     setRange("rRodAng", Math.round((o.ang || 0) * 180 / Math.PI), -180, 180, running);
   }
+
+  /* 空提示条不要占位置：没有文字就整条收起来 */
+  $("vBind").classList.toggle("hidden", !$("vBind").textContent.trim());
 }
 
 function syncPanelMotion(o, hasMass){
@@ -5549,6 +5918,28 @@ function syncPanelSurface(o, t){
   }
 }
 
+function syncPanelField(o){
+  if(!o) return;
+  const t = o.type;
+  if(t === "bfield"){
+    setRange("rB", o.B || 0, 0, 10, false);
+    $("nB").value = (o.B || 0).toFixed(2); $("nB").disabled = false;
+    const out = (o.dir === "out");
+    const b = $("btnBDir");
+    b.textContent = out ? "⊙ 垂直纸面向外" : "⊗ 垂直纸面向里";
+    b.disabled = false;
+    b.classList.toggle("on", out);
+  }else if(t === "efield"){
+    setRange("rE", o.E || 0, 0, 50, false);
+    $("nE").value = (o.E || 0).toFixed(1); $("nE").disabled = false;
+    setRange("rEDir", o.ang || 0, -180, 180, false);
+    $("nEDir").value = Math.round(o.ang || 0); $("nEDir").disabled = false;
+  }
+  if(t === "bfield" || t === "efield"){
+    $("selFShape").value = o.shape || "rect";
+    $("selFShape").disabled = running;
+  }
+}
 function setRange(id, val, min, max, disabled){
   const el = $(id);
   el.min = min; el.max = max;
@@ -5595,6 +5986,16 @@ function noteText(o){
       "末速 <span class='em'>v = √(10gh/7)</span> ≈ 0.845 × 质点值。<br>" +
       "球面刻度随 ω 转动，可直接看出在滚。";
   }
+  if(o.type==="bfield"){
+    return "<b>磁场区域</b>匀强磁场只画在框内：<span class='em'>⊗ 向里、⊙ 向外</span>（垂直纸面）。<br>" +
+      "带电粒子进入后做匀速圆周：<span class='em'>r = mv/(qB)</span>、<span class='em'>T = 2πm/(qB)</span>，<br>" +
+      "洛伦兹力始终垂直于速度、只改方向不做功。<br>形状可切矩形 / 圆形，大小可用两指或「宽·高」改。";
+  }
+  if(o.type==="efield"){
+    return "<b>电场区域</b>框内是匀强电场，平行的箭头就是场强方向（0° 向右、90° 向上）。<br>" +
+      "受力 <span class='em'>F = qE</span>，与速度无关：正电荷顺着箭头、负电荷逆着箭头。<br>" +
+      "粒子初速垂直于 E 时做类平抛运动。";
+  }
   if(o.type==="ground") return "<b>地面</b>摩擦系数影响是否能推动。<br>倾角为 0 表示水平。";
   if(o.type==="wall") return "<b>墙壁</b>竖直支持面，可设摩擦。<br>碰撞模式：弹性按 e=1 等速反弹，非弹性撞上即停。";
   if(o.type==="deck") return "<b>平台</b>可抬高的水平板：改「宽」调长度、「倾角」当斜面。<br>拖动时两端小圆会吸到别的平台端点，物体靠近会自动贴住板面。";
@@ -5610,32 +6011,65 @@ function noteText(o){
 }
 
 /* SECTION: bind panel inputs */
-function bindNum(id, fn){
+function bindNum(id, fn, live){
   const el = $(id);
   el.addEventListener("input", ()=>{
-    const o = byId(selId); if(!o || running) return;
+    const o = byId(selId); if(!o || (running && !live)) return;
     const k = (id === "nX" || id === "nY") ? lenK() : 1;
     fn(o, parseFloat(el.value) / k);
-    captureInitial(); syncPanel(); draw();
+    if(!running) captureInitial();
+    syncPanel(); draw();
   });
 }
-function bindRange(id, fn){
+function bindRange(id, fn, live){
   const el = $(id);
   el.addEventListener("input", ()=>{
-    const o = byId(selId); if(!o || running) return;
+    const o = byId(selId); if(!o || (running && !live)) return;
     fn(o, parseFloat(el.value));
-    captureInitial(); syncPanel(); draw();
+    if(!running) captureInitial();
+    syncPanel(); draw();
   });
 }
 bindRange("rMass", (o,v)=>{ o.m = v; });
+/* 电荷量：内部存 C，界面用 mC（10⁻³ C） */
+bindRange("rQ", (o,v)=>{ o.q = v/1000; });
+bindNum("nQ", (o,v)=>{ if(isFinite(v)) o.q = v/1000; });
+/* 磁场：B 大小 + 向里/向外 */
+bindRange("rB", (o,v)=>{ o.B = v; }, true);
+bindNum("nB", (o,v)=>{ if(isFinite(v)) o.B = clamp(v, 0, 20); }, true);
+$("btnBDir").addEventListener("click", ()=>{
+  const o = byId(selId); if(!o || o.type !== "bfield") return;
+  pushUndo(); o.dir = (o.dir === "out" ? "in" : "out");
+  if(!running) captureInitial();
+  syncPanel(); draw();
+  toast(o.dir === "out" ? "磁场垂直纸面向外 ⊙" : "磁场垂直纸面向里 ⊗");
+});
+/* 电场：场强 + 方向角（0° 向右、90° 向上） */
+bindRange("rE", (o,v)=>{ o.E = v; }, true);
+bindNum("nE", (o,v)=>{ if(isFinite(v)) o.E = clamp(v, 0, 500); }, true);
+bindRange("rEDir", (o,v)=>{ o.ang = v; }, true);
+bindNum("nEDir", (o,v)=>{ if(isFinite(v)) o.ang = clamp(v, -180, 180); }, true);
+$("selFShape").addEventListener("change", ()=>{
+  const o = byId(selId); if(!o || running) return;
+  if(o.type !== "bfield" && o.type !== "efield") return;
+  pushUndo();
+  o.shape = $("selFShape").value === "circle" ? "circle" : "rect";
+  if(o.shape === "circle") o.h = o.w;         // 圆用直径，高跟着宽走
+  captureInitial(); syncPanel(); draw();
+});
 bindRange("rRodLen", (o,v)=>{ o.len = v; });
 bindRange("rRodAng", (o,v)=>{ o.ang = v*Math.PI/180; });
 bindRange("rRadius", (o,v)=>{ o.r = v; if(o.type==="pulley") o.r = clamp(v,0.05,0.8); });
-bindRange("rW", (o,v)=>{ o.w = v; if(o.verts) o.verts = normalizeToBox(o.verts, o.w, o.h); if(o.tangent) shapeTangency(o); if(o.type==="cart") followBinds(); });
+bindRange("rW", (o,v)=>{
+  o.w = v;
+  if((o.type==="bfield" || o.type==="efield") && o.shape==="circle") o.h = v;
+  if(o.verts) o.verts = normalizeToBox(o.verts, o.w, o.h); if(o.tangent) shapeTangency(o); if(o.type==="cart") followBinds();
+});
 bindRange("rH", (o,v)=>{
   // 1/2 弧槽的"高"就是碗深：调深度时碗底要钉在原地，否则整个碗会跟着上下漂
   const keepLow = (o.type === "shape" && o.half) ? (o.y - (o.h||0)/2) : null;
   o.h = v;
+  if((o.type==="bfield" || o.type==="efield") && o.shape==="circle") o.w = v;
   if(keepLow !== null) o.y = keepLow + o.h/2;
   if(o.verts) o.verts = normalizeToBox(o.verts, o.w, o.h);
   if(o.tangent) shapeTangency(o);
@@ -6954,7 +7388,7 @@ function serializeWorld(){
     app: "力学工坊",
     meta: { savedAt: new Date().toISOString() },
     world: {
-      g: W.g, pointMass: W.pointMass, collision: W.collision,
+      g: W.g, noG: W.noG, pointMass: W.pointMass, collision: W.collision,
       integrator: W.integrator, dur: W.dur
     },
     objects: W.objs.map(o=>{
@@ -6983,11 +7417,15 @@ function loadJson(str){
       W.collision = d.world.collision || "elastic";
       W.integrator = d.world.integrator || "verlet";
       W.dur = d.world.dur || 5;
+      W.noG = !!d.world.noG;
     }
     W.objs = d.objects;
     W.links = d.links || [];
     W.objs.forEach(o=>{ if(!o.id) o.id = nid(); o.trail = []; });
     selId = null; T=0; samples=[];
+    /* 场 / 不计重力 的场景：载入后自动切到电磁场模式，免得重力开关“看不见却关着” */
+    const needEm = W.noG || W.objs.some(o=>o.type === "bfield" || o.type === "efield");
+    setEmMode(!!needEm, true);
     resize(); captureInitial();
     setRunning(false); syncPanel(); draw(); drawChart(); refreshEnv();
     toast("场景已载入");
@@ -7426,6 +7864,65 @@ const GK_BANK = [
       const b = makeObj("ball",0.00,0.065); b.r = 0.005; b.m = 0.002;
       b.vx = Math.sqrt(5*10*0.095); W2.objs.push(b);
     }},
+  { no:"自编 · 电磁 01｜磁场中的匀速圆周", short:"m=4×10⁻³ kg，q=+2×10⁻³ C，B=5 T 向里，v=2 m/s",
+    text:"质量 m=4×10⁻³ kg、电荷量 q=+2×10⁻³ C 的带电小球，以 v=2 m/s 垂直射入垂直纸面向里的匀强磁场，B=5 T，不计重力。求圆周运动的半径与周期。<br>参考解：r = mv/(qB) = 4×10⁻³×2 ÷ (2×10⁻³×5) = <b>0.8 m</b>；T = 2πm/(qB) = 2π×4×10⁻³ ÷ 1×10⁻² = <b>2.51 s</b>。<br>仿真：t=T/4 时水平、竖直位移均为 0.800 m，速率仍为 2.000 m/s；t=T/2 竖直位移 1.600 m；t=T 回到射入点，闭合残差约 1.5 mm。",
+    build(W2){
+      W2.noG = true;
+      const f = makeObj("bfield",0.30,1.30); f.w = 4.60; f.h = 2.60; f.B = 5; f.dir = "in"; W2.objs.push(f);
+      const b = makeObj("ball",-0.90,0.50); b.r = 0.03; b.m = 4e-3; b.q = 2e-3; b.vx = 2.0; W2.objs.push(b);
+    }},
+  { no:"自编 · 电磁 02｜速度选择器", short:"E=5 N/C、B=0.5 T 正交，v=E/B=10 m/s 直线通过",
+    text:"匀强电场竖直向上、E=5 N/C，匀强磁场垂直纸面向外、B=0.5 T，二者正交。带正电粒子沿水平方向射入，不计重力。求能沿直线通过的速率；若以 8 m/s 射入，0.2 s 内偏离多少？<br>参考解：qE = qvB → v = E/B = <b>10 m/s</b>。v=8 m/s 时洛伦兹力 qvB = 4×10⁻³ N，小于电场力 qE = 5×10⁻³ N，合力向上、大小 q(E−vB) = 1×10⁻³ N；q/m = 1 C/kg，故 a = <b>1 m/s²</b>（向上），y = ½at² = <b>0.02 m</b>（向上）。<br>仿真：v=10 m/s 全程 y 偏移 < 0.002 m；v=8 m/s 时 y = +0.0200 m（向上）。",
+    build(W2){
+      W2.noG = true;
+      const e = makeObj("efield",0.40,1.05); e.w = 5.20; e.h = 1.50; e.E = 5; e.ang = 90; W2.objs.push(e);
+      const f = makeObj("bfield",0.40,1.05); f.w = 5.20; f.h = 1.50; f.B = 0.5; f.dir = "out"; W2.objs.push(f);
+      const b = makeObj("ball",-1.90,1.05); b.r = 0.035; b.m = 1e-3; b.q = 1e-3; b.vx = 10.0; W2.objs.push(b);
+    }},
+  { no:"自编 · 电磁 03｜电场中的类平抛", short:"E=10 N/C 竖直向下，v₀=2 m/s，0.3 s 后 y=0.45 m",
+    text:"质量 1×10⁻³ kg、电荷量 +1×10⁻³ C 的小球以 v₀=2 m/s 水平射入竖直向下的匀强电场，E=10 N/C，不计重力。求 0.3 s 内的水平位移、竖直位移与末速度。<br>参考解：a = qE/m = 10 m/s²；x = v₀t = <b>0.60 m</b>；y = ½at² = <b>0.45 m</b>；v_y = at = 3 m/s。<br>仿真：x = 0.600 m、y = 0.450 m（向下）、v_y = −3.000 m/s，与解析值一致。",
+    build(W2){
+      W2.noG = true;
+      const e = makeObj("efield",-0.20,1.05); e.w = 4.40; e.h = 1.90; e.E = 10; e.ang = -90; W2.objs.push(e);
+      const b = makeObj("ball",-1.20,0.90); b.r = 0.035; b.m = 1e-3; b.q = 1e-3; b.vx = 2.0; W2.objs.push(b);
+    }},
+  { no:"自编 · 电磁 04｜先加速再偏转", short:"E 加速 0.4 m 后 v=2.83 m/s，进入 B=2 T 半径 1.41 m",
+    text:"带电粒子（m=1×10⁻³ kg，q=+1×10⁻³ C）由静止经匀强电场 E=10 N/C 沿 +x 加速 0.4 m，随后进入垂直纸面向里的匀强磁场 B=2 T，不计重力。求进入磁场时的速率与轨道半径。<br>参考解：qEd = ½mv² → v = √(2qEd/m) = √8 ≈ <b>2.83 m/s</b>；r = mv/(qB) = 1×10⁻³×2.83 ÷ 2×10⁻³ ≈ <b>1.41 m</b>。<br>仿真：到达 x=0.4 m 时速率为 2.82 m/s（默认步长下比解析值低 0.19%，步长细化后收敛到 2.83 m/s）；进入磁场后轨道半径 1.414 m、速率不变。",
+    build(W2){
+      W2.noG = true;
+      const e = makeObj("efield",-1.80,0.90); e.w = 0.50; e.h = 1.30; e.E = 10; e.ang = 0; W2.objs.push(e);
+      const f = makeObj("bfield",1.40,1.40); f.w = 4.10; f.h = 2.60; f.B = 2; f.dir = "in"; W2.objs.push(f);
+      const b = makeObj("ball",-1.95,0.90); b.r = 0.035; b.m = 1e-3; b.q = 1e-3; W2.objs.push(b);
+    }},
+  { no:"组合 01｜弧槽 + 弹性碰撞 + 传送带", short:"m=0.5 kg 球滑下 0.8 m → 撞 1 kg 物块 → 上 1 m/s 传送带",
+    text:"质量 0.5 kg 的小球从高出槽底 0.8 m 的光滑 1/4 圆弧槽（R=1.0 m）上由静止滑下，从槽底水平射出，与静止在光滑平台上的 1 kg 物块发生完全弹性正碰（正碰，一维）。物块随后滑上以 1 m/s 匀速向右运行的传送带，物块与带面动摩擦因数 μ=0.2，g 取 10。求：<br>(1) 小球到达槽底时的速度；<br>(2) 碰后小球与物块的速度；<br>(3) 物块与传送带达到共速所需的时间，以及这段时间内物块相对地面的位移；<br>(4) 此过程中物块与传送带之间因摩擦产生的热量。<br><b>参考解</b>：(1) mgh=½mv² → v=√(2gh)=<b>4.0 m/s</b>；(2) 弹性正碰 v₁′=(m₁−m₂)v/(m₁+m₂)=<b>−1.33 m/s</b>（反向），v₂′=2m₁v/(m₁+m₂)=<b>2.67 m/s</b>；(3) 物块相对带向前滑动，摩擦向后，a=μg=2 m/s²，t=(2.67−1.0)/2=<b>0.83 s</b>，s=(2.67+1.0)t/2=<b>1.53 m</b>；(4) 相对位移 Δs=s−v带·t=1.53−0.83=<b>0.69 m</b>，Q=μm₂gΔs=<b>1.39 J</b>。<br><b>仿真</b>：槽底 3.999 m/s（竖直分量 ≈0.08 m/s）；碰后 2.666 / −1.333 m/s；上带 0.833 s 共速，位移 1.537 m；摩擦生热 1.39 J，与解析值一致。",
+    build(W2){
+      W2.collision = "elastic";
+      const g = makeObj("ground",0,0); g.mu = 0; W2.objs.push(g);
+      const s = makeObj("shape",0,0.8); s.w=1.4; s.h=1.6; s.R=1.0; s.orient="TR"; s.m=200; s.wallMu=0; W2.objs.push(s);
+      const d1 = makeObj("deck",1.30,0.53); d1.w=1.50; d1.h=0.14; d1.mu=0; W2.objs.push(d1);
+      const bt = makeObj("belt",3.55,0.51); bt.w=3.00; bt.h=0.18; bt.vt=1.0; bt.mu=0.20; W2.objs.push(bt);
+      const b = makeObj("ball",-0.238,1.45); b.r=0.05; b.m=0.5; W2.objs.push(b);
+      const k = makeObj("block",1.75,0.75); k.w=0.30; k.h=0.30; k.m=1.0; W2.objs.push(k);
+    }},
+  { no:"组合 02｜板块 + 撞墙反弹 + 再次相对滑动", short:"1 kg 物块 v=3 滑上 2 kg 长板，板撞墙后共速 −0.33 m/s",
+    text:"质量 1 kg 的物块以 3 m/s 滑上静止在光滑水平面上的长木板（2 kg、长 2.6 m），物块与木板间 μ=0.2。木板右端与竖直墙相距 0.60 m，木板在运动中与之相碰，碰撞完全弹性（碰后木板以原速率反弹），g 取 10。求：<br>(1) 碰墙前物块与木板的共同速度，以及木板走过的距离；<br>(2) 木板反弹后两者再一次达到共同速度时的速度；<br>(3) 全过程物块与木板间摩擦产生的热量；<br>(4) 物块相对木板滑动的总路程（判断物块是否会从板上滑落）。<br><b>参考解</b>：(1) 动量守恒 v=m₁v₀/(m₁+m₂)=<b>1.0 m/s</b>；物块 a₁=−μg=−2 m/s²、木板 a₂=μm₁g/m₂=1 m/s²，t=(3−1)/2=<b>1.0 s</b>，木板 s=½a₂t²=<b>0.50 m</b>；此段相对位移 s₁=(3−1)²/(2×3)=1.5 m；共速后两者一起匀速 0.10 m，t=1.1 s 时木板以 1.0 m/s 撞墙；(2) 反弹后 v板=−1.0、v块=1.0，再共速 v=(m₁v₁+m₂v₂)/(m₁+m₂)=<b>−0.33 m/s</b>；(3)(4) 第二段相对速度 2.0 m/s、相对加速度 3 m/s²，s₂=2²/(2×3)=0.667 m，总路程 <b>2.17 m</b> < 2.6 m（不会滑落），Q=μm₁g(s₁+s₂)=<b>4.33 J</b>。<br><b>仿真</b>：1.00 s 时两者共速 1.0 m/s（板走 0.49 m），1.10 s 时板以 1.0 m/s 撞墙，反弹后再次共速 −0.324 m/s，物块相对板共滑 2.175 m，与解析值一致。",
+    build(W2){
+      W2.collision = "elastic";
+      const g = makeObj("ground",0,0); g.mu = 0; W2.objs.push(g);
+      const c = makeObj("cart",0,0.16); c.w=2.60; c.h=0.32; c.m=2.0; c.cartMu=0.20; W2.objs.push(c);
+      const wl = makeObj("wall",1.90,0.30); wl.h = 1.20; W2.objs.push(wl);
+      const b = makeObj("block",-1.15,0.47); b.w=0.30; b.h=0.30; b.m=1.0; b.vx=3.0; W2.objs.push(b);
+    }},
+  { no:"组合 03｜电场加速 + 磁场偏转 90° + 电场类平抛", short:"q/m=1 C/kg，E=20、B=4 T，出射后 v=(4,4) m/s",
+    text:"质量 1×10⁻³ kg、电荷量 +1×10⁻³ C 的粒子由静止经宽 0.40 m、场强 E₁=20 N/C 的匀强电场加速（场沿 +x）；随后沿 +x 垂直进入高 3.0 m、B=4 T 垂直纸面向里的匀强磁场，从上边界射出后进入场强 E₂=20 N/C、沿 +x 的匀强电场。不计重力。求：<br>(1) 粒子射出加速电场时的速率与在其中的运动时间；<br>(2) 磁场中轨道半径、转过 90° 所用时间，以及出射点相对入射点的位移；<br>(3) 进入第二电场后 0.2 s 末的位移与速度。<br><b>参考解</b>：(1) qE₁d=½mv² → v=√(2qE₁d/m)=<b>4.0 m/s</b>，a=qE₁/m=20 m/s²，t=√(2d/a)=<b>0.20 s</b>；(2) r=mv/(qB)=4/4=<b>1.0 m</b>，T=2πm/(qB)=π/2 s，转 90° 用 <b>0.39 s</b>，出射点相对入射点位移 <b>(1.0 m, 1.0 m)</b>，方向由 +x 转为 +y；(3) a₂=qE₂/m=20 m/s²，x=½a₂t²=<b>0.40 m</b>，y=v t=<b>0.80 m</b>，速度 <b>(4, 4) m/s</b>，速率 5.66 m/s、与 +x 成 45°。<br><b>仿真</b>：出加速电场 4.000 m/s / 0.200 s；磁场半径 1.0 m、Δ t=0.392 s、出射点 (−0.30, 1.00)；第二电场 0.2 s 位移 (0.399, 0.800) m、速度 (3.995, 3.999) m/s，与解析值一致。",
+    build(W2){
+      W2.noG = true;
+      const e1 = makeObj("efield",-1.51,0.0); e1.w=0.42; e1.h=1.20; e1.E=20; e1.ang=0; W2.objs.push(e1);
+      const bf = makeObj("bfield",0.20,-0.50); bf.w=3.00; bf.h=3.00; bf.B=4; bf.dir="in"; W2.objs.push(bf);
+      const e2 = makeObj("efield",-0.30,2.20); e2.w=3.00; e2.h=2.40; e2.E=20; e2.ang=0; W2.objs.push(e2);
+      const p = makeObj("ball",-1.70,0.0); p.r=0.02; p.m=1e-3; p.q=1e-3; W2.objs.push(p);
+    }},
 ];
 
 /* 视野自适应：把整组物体框到画面中间 */
@@ -7497,7 +7994,7 @@ function gkThumb(){
 function gkCardShow(q, img){
   const c = $("gkCard"); if(!c) return;
   $("gkNo").textContent = "题号 · " + q.no;
-  $("gkText").textContent = q.text;
+  $("gkText").innerHTML = q.text;
   const im = $("gkImg");
   if(img){ im.src = img; im.style.display = "block"; } else { im.style.display = "none"; }
   c.classList.remove("hidden");
@@ -7527,6 +8024,7 @@ function gkLoad(i){
 }
 
 function gkGroup(q){
+  if(q.no.indexOf("组合") === 0) return "组合型大题 · 多过程";
   if(q.no.indexOf("山东") >= 0) return "山东卷 · 力学大题";
   if(q.no.indexOf("自编") === 0) return "自编补充模型";
   return "全国卷 / 新课标 / 自主命题";
@@ -7566,6 +8064,36 @@ function gkOpen(){
   });
 }
 $("gkHide").addEventListener("click", gkCardHide);
+
+/* SECTION: 力学 / 电磁场 模式 */
+let emMode = false;
+function setEmMode(on, silent){
+  emMode = !!on;
+  document.body.classList.toggle("em-mode", emMode);
+  $("mdMech").classList.toggle("on", !emMode);
+  $("mdEmf").classList.toggle("on", emMode);
+  if(!silent) W.noG = emMode;                  // 手动进电磁场模式默认不计重力
+  $("swNoG").classList.toggle("on", W.noG);
+  if(!emMode){
+    const o = selId ? byId(selId) : null;
+    if(o && (o.type === "bfield" || o.type === "efield")) selId = null;
+  }
+  if(typeof captureInitial === "function") captureInitial();
+  syncPanel(); draw();
+  if(!silent) toast(emMode
+    ? "电磁场模式：元素库出现「磁场 / 电场」，默认不计重力"
+    : "已回到力学模式");
+}
+$("mdMech").addEventListener("click", ()=>{ if(emMode) setEmMode(false); });
+$("mdEmf").addEventListener("click", ()=>{ if(!emMode) setEmMode(true); });
+$("swNoG").addEventListener("click", ()=>{
+  if(!emMode) return;
+  W.noG = !W.noG;
+  $("swNoG").classList.toggle("on", W.noG);
+  if(typeof captureInitial === "function") captureInitial();
+  draw();
+  toast(W.noG ? "已不计重力（带电粒子题常用）" : "已计入重力 g = " + (W.g||0).toFixed(1) + " m/s²");
+});
 
 /* SECTION: layout（电脑 / 手机横屏布局） */
 const MB_HIDE = { lib: "mbh-lib", prop: "mbh-prop" };   // 类名＝这块面板已收起
